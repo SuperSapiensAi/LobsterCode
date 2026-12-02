@@ -94,7 +94,27 @@ Nota: una sessione resta legata al primo computer a cui si collega.
 | Modelli locali | Ollama (`qwen3:8b`, decisione dell'1/12) |
 | Browser con login | Claude in Chrome, solo da una sessione MAC o COWORK |
 
-## 5. Cose aperte
+## 5. Interfaccia unica: il Centralino (fase 1, attivo dal 2026-12-02)
+
+Lorenzo scrive solo nella sessione **Centralino** (app Claude o claude.ai/code), che smista le richieste da sola
+alle sessioni esistenti o a sessioni nuove (Code nel cloud, Cowork) e riporta gli esiti. Istruzioni: `CENTRALINO.md`.
+Perché non un'interfaccia nuova subito: gli strumenti open source e le estensioni VS Code trovati (vedi sotto)
+gestiscono solo sessioni CLI **locali**. Oggi solo una sessione Claude Code nel cloud, con gli strumenti di
+sessione, raggiunge tutte le sessioni dell'account, comprese quelle cloud e Cowork.
+
+### Chi usa VS Code
+- Estensione ufficiale Claude Code per VS Code: le sessioni locali sono sessioni MAC a tutti gli effetti.
+  Per renderle raggiungibili si usa Remote Control (sezione 3); la casella nella Memoria funziona da subito.
+- La vista "Agent Sessions" di VS Code e le estensioni di terzi (Claude Code Agent Manager, Monet, Agntree…)
+  riuniscono le sessioni **locali** in un pannello: utili sul Mac, ma non vedono le sessioni cloud o Cowork.
+  Da verificare sul marketplace prima di installare.
+
+### Fase 2 (da decidere): interfaccia propria
+Pannello nella Camera di controllo (agenti.super-sapiens.ai/controllo) con un demone sul Mac o sul server, basato
+su un progetto open source che orchestra sessioni locali (candidati: Conductor, Dispatch, claude-code-orchestrator
+di trillion-labs). Il Centralino resta il ponte verso le sessioni cloud e Cowork.
+
+## 6. Cose aperte
 
 - [ ] Lorenzo: attivare Remote Control (sezione 3). Sblocca anche le sessioni "Continuare lavoro Coowork" e "Rinomina repository Memory su Forgejo".
 - [ ] Da provare dopo il collegamento: `list_computer_folders` → `request_computer_folder` → `uname -a` sul Mac.
